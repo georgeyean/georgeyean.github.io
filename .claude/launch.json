@@ -1,11 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    {
-      "name": "site",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8765"],
-      "port": 8765
-    }
+    { "name": "site", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8765"], "port": 8765 },
+    { "name": "site-build", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8766", "-d", "/private/tmp/claude-501/-Users-gyean-Desktop-PhDcourses-georgeyean-github-io/9eed5f80-7613-4da7-8aab-8a053feddefa/scratchpad/build"], "port": 8766 }
   ]
 }
