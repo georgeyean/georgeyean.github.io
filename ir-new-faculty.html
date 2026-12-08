@@ -45,6 +45,10 @@ h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 6px;font-wei
 .chip.dim{opacity:.28}
 #htip{position:fixed;z-index:20;max-width:320px;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-top:3px solid var(--c);box-shadow:0 6px 18px rgba(0,0,0,.18);padding:10px 12px;font-size:13.5px;line-height:1.4;pointer-events:none;display:none}
 #htip b{font-size:15px;display:block}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:30;width:46px;height:46px;border-radius:50%;border:1px solid var(--rule);background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+#totop.on{opacity:1;visibility:visible;transform:none}
+#totop:hover{background:var(--sec);color:#fff}
+#totop svg{width:20px;height:20px}
 #htip .s{color:var(--mute)}
 #htip div+div{margin-top:4px}
 .tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 18px}
@@ -94,7 +98,7 @@ td.z{color:var(--mute)}
   <p style="margin:0 0 18px;font-size:14px"><a href="index.html" style="text-decoration:none;color:var(--mute)">&larr; George Yean</a></p>
   <div class="top">
     <div>
-      <h1 id="headline">New IR assistant professors at top departments and policy schools</h1>
+      <h1 id="headline" tabindex="-1" style="outline:none">New IR assistant professors at top departments and policy schools</h1>
       <p class="lede" id="lede">Everyone who started as an assistant professor in international relations between 2021 and 2026 at the top 50 political science departments and 30 leading policy and international affairs schools, collected from directories, personal sites and CVs in December 2026.</p>
     </div>
     <div class="figs" id="figs"></div>
@@ -110,6 +114,7 @@ td.z{color:var(--mute)}
 </header>
 
 <div id="htip" role="tooltip"></div>
+<button id="totop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <main class="band wrap" style="padding-top:0">
   <h2>Profiles</h2>
   <div class="tools">
@@ -299,6 +304,16 @@ colsEl.addEventListener("focusin", e => { const c = e.target.closest(".chip"); i
 colsEl.addEventListener("focusout", hideTip);
 colsEl.addEventListener("scroll", hideTip, {passive: true});
 addEventListener("scroll", hideTip, {passive: true});
+
+// back-to-top button: appears once the reader is past the first screen
+const topBtn = document.getElementById("totop");
+const syncTop = () => topBtn.classList.toggle("on", scrollY > innerHeight * 0.8);
+addEventListener("scroll", syncTop, {passive: true}); syncTop();
+topBtn.addEventListener("click", () => {
+  const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  scrollTo({top: 0, behavior: smooth ? "smooth" : "auto"});
+  document.getElementById("headline").focus?.({preventScroll: true});
+});
 render();
 
 // lists and department table
